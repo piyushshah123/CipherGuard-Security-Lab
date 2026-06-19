@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherGuard // Interactive Cybersecurity Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>CIPHER<span>GUARD</span></h1>
+                    <span class="brand-sub">SECURITY LAB v1.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="overview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Overview
+                </button>
+                <button class="nav-item" data-tab="password-lab">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path><circle cx="12" cy="16" r="1"></circle></svg>
+                    Password Entropy Lab
+                </button>
+                <button class="nav-item" data-tab="crypto-lab">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    Cryptography Lab
+                </button>
+                <button class="nav-item" data-tab="scenarios">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Defense Arena
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot green"></span>
+                    <span class="status-text">LOCAL SCANNER ONLINE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="page-title">Overview Dashboard</h2>
+                    <p id="page-subtitle">Visualizing local threat vectors and defensive methodologies.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <span>OP</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Security Operator</span>
+                        <span class="user-role">Level 1 Specialist</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Containers -->
+            <div class="content-wrapper">
+                
+                <!-- TAB 1: OVERVIEW -->
+                <section id="tab-overview" class="tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon cyan">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Password Strength</h3>
+                                <p class="stat-value" id="overview-pwd-strength">N/A</p>
+                                <span class="stat-sub">Enter a password in the Lab to test</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Ciphers Explored</h3>
+                                <p class="stat-value" id="overview-ciphers-count">0 / 2</p>
+                                <span class="stat-sub">Caesar & Vigenère visualizers</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Defense Training</h3>
+                                <p class="stat-value" id="overview-training-score">0% Score</p>
+                                <span class="stat-sub">0 of 3 Scenarios completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Welcome Card -->
+                    <div class="dashboard-hero">
+                        <div class="hero-text">
+                            <h2>Welcome to CipherGuard Security Lab</h2>
+                            <p>This interactive platform helps developers, administrators, and security advocates understand modern digital defense. Dive into password entropy calculations, simulate mathematical cipher operations, and complete defense scenarios to learn security principles.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary" onclick="switchTab('password-lab')">Test Password Strength</button>
+                                <button class="btn btn-secondary" onclick="switchTab('scenarios')">Enter Defense Arena</button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="cyber-shield">
+                                <div class="shield-ring outer"></div>
+                                <div class="shield-ring inner"></div>
+                                <svg viewBox="0 0 24 24" class="shield-icon" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Threats Overview Section -->
+                    <div class="overview-details-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Educational Modules</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="module-list">
+                                    <li>
+                                        <div class="module-item-title">
+                                            <span class="badge badge-cyan">Lab 1</span>
+                                            <h4>Entropy & Hardware Cracking</h4>
+                                        </div>
+                                        <p>Understand the mathematics behind brute force attacks. Discover how password length increases entropy exponentially compared to simple character substitutions.</p>
+                                    </li>
+                                    <li>
+                                        <div class="module-item-title">
+                                            <span class="badge badge-green">Lab 2</span>
+                                            <h4>Classical Cryptography</h4>
+                                        </div>
+                                        <p>Examine ciphers that laid the foundations of cryptography. Visualize character substitution and polyalphabetic shifting mechanics interactively.</p>
+                                    </li>
+                                    <li>
+                                        <div class="module-item-title">
+                                            <span class="badge badge-purple">Lab 3</span>
+                                            <h4>Tactical Awareness</h4>
+                                        </div>
+                                        <p>Learn to identify real-world threat vectors, including spear phishing and SQL injection vulnerabilities, through interactive situational responses.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Real-Time Security Feed</h3>
+                            </div>
+                            <div class="card-body feed-container">
+                                <div class="feed-item">
+                                    <div class="feed-time">10:04:12</div>
+                                    <div class="feed-content">
+                                        <strong>Password Lab:</strong> Analyzer initialization complete. Algorithm updated to calculate Shannon Entropy correctly.
+                                    </div>
+                                </div>
+                                <div class="feed-item">
+                                    <div class="feed-time">10:03:55</div>
+                                    <div class="feed-content">
+                                        <strong>Cryptography Lab:</strong> Caesar rotating shift wheels configured. Ready for polyalphabetic key simulations.
+                                    </div>
+                                </div>
+                                <div class="feed-item text-muted">
+                                    <div class="feed-time">10:00:00</div>
+                                    <div class="feed-content">
+                                        <strong>System:</strong> CipherGuard local console initialized. Awaiting input.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: PASSWORD ENTROPY LAB -->
+                <section id="tab-password-lab" class="tab-content">
+                    <div class="lab-grid">
+                        <!-- Input and Analysis Panel -->
+                        <div class="lab-main-card">
+                            <div class="card-header">
+                                <h3>Password Entropy Analyzer</h3>
+                                <span class="header-desc">Inspect character set space, Shannon entropy, and visual crack estimations.</span>
+                            </div>
+                            
+                            <div class="card-body">
+                                <div class="input-group-custom">
+                                    <label for="password-input">Analyze Password</label>
+                                    <div class="password-wrapper">
+                                        <input type="text" id="password-input" placeholder="Type a password here (e.g. correcthorsebatterystaple)" autocomplete="off">
+                                        <button class="btn-toggle-pwd" id="btn-toggle-pwd" title="Mask/Unmask Password">
+                                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" id="icon-eye-open"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Password Stats Bar -->
+                                <div class="password-gauge-container">
+                                    <div class="gauge-meta">
+                                        <span class="strength-label" id="strength-label">CRITICAL (No Input)</span>
+                                        <span class="entropy-val" id="entropy-val">0 Bits of Entropy</span>
+                                    </div>
+                                    <div class="gauge-bar-wrapper">
+                                        <div class="gauge-bar" id="strength-gauge-bar"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Deep Math Breakdown -->
+                                <div class="math-breakdown">
+                                    <h4>Entropy Calculation Profile</h4>
+                                    <div class="breakdown-grid">
+                                        <div class="breakdown-item">
+                                            <span class="breakdown-label">Password Length (L)</span>
+                                            <span class="breakdown-value" id="stat-length">0</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span class="breakdown-label">Pool Size (N)</span>
+                                            <span class="breakdown-value" id="stat-pool">0</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span class="breakdown-label">Formula</span>
+                                            <span class="breakdown-value code-font">L * log₂(N)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Password Warning Flags -->
+                                <div class="warning-flags-container">
+                                    <h4>Pattern & Warning Vulnerabilities</h4>
+                                    <div class="flags-list" id="warning-flags-list">
+                                        <div class="empty-flag-msg">Enter a password to initiate pattern scanning...</div>
+                                    </div>
+                                </div>
+
+                                <!-- Hardware Crack Estimator -->
+                                <div class="crack-estimator">
+                                    <h4>Estimated Brute Force Crack Times</h4>
+                                    <p class="desc">Calculated using dictionary-independent full-character combinations ($N^L$ guesses).</p>
+                                    
+                                    <div class="hardware-estimates">
+                                        <div class="hardware-card">
+                                            <div class="hw-icon">
+                                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                                            </div>
+                                            <div class="hw-info">
+                                                <h5>Standard Desktop PC</h5>
+                                                <span class="hw-speed">100M guesses/sec</span>
+                                                <p class="hw-time" id="time-pc">Instant</p>
+                                            </div>
+                                        </div>
+                                        <div class="hardware-card">
+                                            <div class="hw-icon alert">
+                                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                            </div>
+                                            <div class="hw-info">
+                                                <h5>GPU Mining Rig</h5>
+                                                <span class="hw-speed">50B guesses/sec</span>
+                                                <p class="hw-time" id="time-gpu">Instant</p>
+                                            </div>
+                                        </div>
+                                        <div class="hardware-card danger">
+                                            <div class="hw-icon">
+                                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                                            </div>
+                                            <div class="hw-info">
+                                                <h5>Distributed Botnet</h5>
+                                                <span class="hw-speed">10T guesses/sec</span>
+                                                <p class="hw-time" id="time-botnet">Instant</p>
+                                            </div>
+                                        </div>
+                                        <div class="hardware-card military">
+                                            <div class="hw-icon">
+                                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                            </div>
+                                            <div class="hw-info">
+                                                <h5>NSA Supercomputer</h5>
+                                                <span class="hw-speed">1Q guesses/sec</span>
+                                                <p class="hw-time" id="time-super">Instant</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Password Generator Panel -->
+                        <div class="lab-sidebar-card">
+                            <div class="card-header">
+                                <h3>Secure Password Generator</h3>
+                                <span class="header-desc">Generate passwords with cryptographically high entropy values.</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="generator-output-box">
+                                    <div class="generated-text" id="generated-pwd">Select options to generate...</div>
+                                    <button class="btn-copy" id="btn-copy-generated" title="Copy to clipboard">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                                    </button>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-meta">
+                                        <label for="length-slider">Length: <span id="length-val">16</span> characters</label>
+                                    </div>
+                                    <input type="range" id="length-slider" min="6" max="64" value="16">
+                                </div>
+
+                                <div class="checkbox-group-container">
+                                    <label class="chk-container">
+                                        <input type="checkbox" id="chk-upper" checked>
+                                        <span class="checkmark"></span>
+                                        Uppercase (A-Z)
+                                    </label>
+                                    <label class="chk-container">
+                                        <input type="checkbox" id="chk-lower" checked>
+                                        <span class="checkmark"></span>
+                                        Lowercase (a-z)
+                                    </label>
+                                    <label class="chk-container">
+                                        <input type="checkbox" id="chk-numbers" checked>
+                                        <span class="checkmark"></span>
+                                        Numbers (0-9)
+                                    </label>
+                                    <label class="chk-container">
+                                        <input type="checkbox" id="chk-symbols" checked>
+                                        <span class="checkmark"></span>
+                                        Special Symbols (!@#$...)
+                                    </label>
+                                </div>
+
+                                <button class="btn btn-primary btn-block" id="btn-generate-pwd">Generate Password</button>
+
+                                <div class="edu-tips">
+                                    <h5>Security Insight</h5>
+                                    <p>Adding just **1 random character** to a password increases its difficulty to crack by a factor of 72 to 94 (depending on alphabet pool size), while changing symbols like 'a' to '@' (simple substitutions) does not stop modern cracking algorithms which automatically map common replacements.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: CRYPTOGRAPHY LAB -->
+                <section id="tab-crypto-lab" class="tab-content">
+                    <div class="crypto-layout">
+                        <!-- Navigation for Ciphers -->
+                        <div class="cipher-select-bar">
+                            <button class="cipher-tab-btn active" onclick="switchCipher('caesar')">Caesar Shift Cipher</button>
+                            <button class="cipher-tab-btn" onclick="switchCipher('vigenere')">Vigenère Polyalphabetic Cipher</button>
+                        </div>
+
+                        <!-- Caesar Cipher Section -->
+                        <div id="cipher-caesar" class="cipher-tab-content active">
+                            <div class="cipher-grid">
+                                <div class="cipher-controls-card">
+                                    <h3>Caesar Cipher Parameters</h3>
+                                    <div class="input-group-custom">
+                                        <label for="caesar-shift">Shift Value (Offset Key)</label>
+                                        <div class="range-value-container">
+                                            <input type="range" id="caesar-shift" min="0" max="25" value="3">
+                                            <span class="shift-numeric-val" id="caesar-shift-val">3</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="input-group-custom">
+                                        <label for="caesar-input">Plaintext Input</label>
+                                        <textarea id="caesar-input" rows="4" placeholder="Enter message to encrypt (letters only)...">SECURITY LAB</textarea>
+                                    </div>
+
+                                    <div class="input-group-custom">
+                                        <label for="caesar-output">Ciphertext Output</label>
+                                        <textarea id="caesar-output" rows="4" readonly placeholder="Output will appear here..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="cipher-visualizer-card">
+                                    <h3>Interactive Encryption Wheel</h3>
+                                    <p class="desc">Outer Ring is the Input (Plaintext). Inner Ring rotates based on shift offset to map to Output (Ciphertext).</p>
+                                    
+                                    <div class="wheel-outer-wrapper">
+                                        <div class="wheel-box">
+                                            <svg id="caesar-wheel-svg" viewBox="-120 -120 240 240" width="100%" height="100%">
+                                                <!-- Dynamic JS items go here -->
+                                            </svg>
+                                            <div class="wheel-center">
+                                                <span class="label">KEY</span>
+                                                <span class="key-value" id="caesar-key-display">+3</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vigenere Cipher Section -->
+                        <div id="cipher-vigenere" class="cipher-tab-content">
+                            <div class="cipher-grid">
+                                <div class="cipher-controls-card">
+                                    <h3>Vigenère Cipher Parameters</h3>
+                                    <div class="input-group-custom">
+                                        <label for="vigenere-key">Secret Key (Keyword)</label>
+                                        <input type="text" id="vigenere-key" value="CYBER" placeholder="Enter key (e.g. CYBER)" autocomplete="off">
+                                    </div>
+
+                                    <div class="input-group-custom">
+                                        <label for="vigenere-input">Plaintext Input</label>
+                                        <textarea id="vigenere-input" rows="4" placeholder="Enter message to encrypt...">KEEP THIS SECRET</textarea>
+                                    </div>
+
+                                    <div class="input-group-custom">
+                                        <label for="vigenere-output">Ciphertext Output</label>
+                                        <textarea id="vigenere-output" rows="4" readonly placeholder="Output will appear here..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="cipher-visualizer-card">
+                                    <h3>Visual Polyalphabetic Stream</h3>
+                                    <p class="desc">Shows how the key is repeated and added modulo 26 to the plaintext characters ($C_i = (P_i + K_i) \pmod{26}$).</p>
+                                    
+                                    <div class="vigenere-stream-box" id="vigenere-stream-container">
+                                        <!-- Dynamic step elements generated by JS -->
+                                    </div>
+
+                                    <div class="vigenere-explanation mt-3">
+                                        <h5>Key Concept: Vigenère Cipher</h5>
+                                        <p>Unlike the Caesar cipher, which shifts all letters by the same offset, the Vigenère cipher uses a keyword to shift each letter by a different amount. This scrambles simple frequency analysis checks, which was a huge leap forward in cryptographic history.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: DEFENSE ARENA -->
+                <section id="tab-scenarios" class="tab-content">
+                    <div class="scenarios-layout">
+                        <!-- Scoreboard and Overview -->
+                        <div class="scenarios-header-card">
+                            <div class="scenario-score-wrapper">
+                                <div class="score-radial">
+                                    <svg class="score-svg" viewBox="0 0 36 36">
+                                        <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="score-progress" id="scenario-progress-svg" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <div class="score-percent" id="score-text">0%</div>
+                                </div>
+                                <div class="score-meta">
+                                    <h3>Defense Readiness Status</h3>
+                                    <p id="score-status-desc">Complete interactive scenarios to prove defense capabilities.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Scenario Container -->
+                        <div class="scenario-panel-grid">
+                            <!-- Scenario Details -->
+                            <div class="scenario-main-card">
+                                <div class="card-header border-bottom">
+                                    <div class="badge badge-purple" id="scenario-badge">Scenario 1 of 3</div>
+                                    <h3 id="scenario-title">Identifying Phishing Vector</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="scenario-problem-box" id="scenario-description">
+                                        <!-- Injected scenario content -->
+                                    </div>
+
+                                    <div class="options-container" id="scenario-options">
+                                        <!-- Injected options -->
+                                    </div>
+
+                                    <div class="scenario-actions-bar">
+                                        <button class="btn btn-secondary" id="btn-prev-scenario" disabled>Previous</button>
+                                        <button class="btn btn-primary" id="btn-submit-scenario">Submit Answer</button>
+                                        <button class="btn btn-success" id="btn-next-scenario" style="display: none;">Next Scenario</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Explainer/Feedback Sidebar -->
+                            <div class="scenario-feedback-card" id="scenario-explanation-panel">
+                                <div class="panel-empty-state" id="explanation-empty-state">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" class="text-muted"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                    <p>Select your response option and submit to reveal security assessment and debriefing details.</p>
+                                </div>
+                                <div class="panel-active-state" id="explanation-active-state" style="display: none;">
+                                    <div class="feedback-badge" id="feedback-badge-status">SUCCESSFUL DEFENSE</div>
+                                    <h4 class="mt-3">Security Debrief</h4>
+                                    <div class="feedback-text" id="feedback-text-content">
+                                        <!-- Explanation goes here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
